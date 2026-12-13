@@ -1,0 +1,16 @@
+DOKTOR FOTOĞRAFLARI
+===================
+
+Kendi doktor fotoğraflarınızı bu klasöre koyabilirsiniz.
+Dosya adı, script.js içindeki DOKTORLAR listesinde yer alan doktorun "id" numarası olmalıdır:
+
+  1.jpg  -> Prof. Dr. Mehmet Aydın
+  2.jpg  -> Uzm. Dr. Zeynep Kaya
+  3.jpg  -> Doç. Dr. Ali Rıza Demirtaş
+  ...
+  24.jpg -> Uzm. Dr. Deniz Avcı
+
+Bu klasörde fotoğrafı olmayan doktorlar için internetten örnek bir portre gösterilir.
+İnternet yoksa doktorun baş harfleri görünür.
+
+İpucu: Kare (1:1) ve en az 300x300 piksel fotoğraflar en iyi sonucu verir.

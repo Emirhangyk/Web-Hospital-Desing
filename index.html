@@ -3,58 +3,580 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Siirt Üniversitesi Hastanesi</title>
+    <title>SİÜHBS | Siirt Üniversitesi Hastanesi Bilgi Yönetim Sistemi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="ana">
-       
-        <div class="orta marka-kutusu">
-            <div class="logo-ikon">
-                    <img src="siirt-universitesi-tr-logo-seal.png" alt="">
-                    <path d="M12 6v12M6 12h12" stroke-linecap="round"/>
-                    <circle cx="12" cy="12" r="9" stroke-opacity="0.35"/>
-                
-            </div>
-            <div class="baslik-grubu">
-                <h1>Siirt Üniversitesi</h1>
-                <span>Hastanesi</span>
-            </div>
-        </div>
 
-       
-        <div class="orta">
-            <p>Ana Sayfa</p>
-        </div>
-        <div class="orta">
-            <p>Doktorlarımız</p>
-        </div>
-        <div class="orta">
-            <p>Tıbbi birimler</p>
-        </div>
-        <div class="orta">
-            <p>Hakkımızda</p>
-        </div>
-        <div class="ortason">
-            <h2>Randevu Al</h2>
+    <!-- ================= ÜST BİLGİ ŞERİDİ ================= -->
+    <div class="bilgi-seridi">
+        <div class="kapsayici bilgi-ic">
+            <span><i class="fa-solid fa-truck-medical"></i> Acil: <strong>112</strong></span>
+            <span><i class="fa-solid fa-phone"></i> Çağrı Merkezi: <strong>0 (484) 000 00 00</strong></span>
+            <span class="gizle-mobil"><i class="fa-regular fa-clock"></i> Poliklinik: Hafta içi 08:00 - 17:00</span>
         </div>
     </div>
-    <section class="hero">
-  <form class="modern-arama" action="#" method="GET">
-  <input type="text" class="arama-input" name="q" placeholder="Doktor, bölüm veya hizmet ara...">
-  <button type="submit" class="arama-btn" aria-label="Ara">
-    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="11" cy="11" r="8"></circle>
-      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-    </svg>
-  </button>
-  </form>
-  </section>
 
-  <div class="haber">
-    <h3>Duyurular</h3>
-  </div>
-  
- 
+    <!-- ================= ÜST MENÜ (HEADER) ================= -->
+    <header class="ust-bar" id="ustBar">
+        <div class="ust-ic">
+            <a href="#anasayfa" class="marka-kutusu">
+                <div class="logo-ikon">
+                    <img src="img/logo.png" alt="Siirt Üniversitesi logosu" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'fa-solid fa-hospital'}))">
+                </div>
+                <div class="baslik-grubu">
+                    <h1>Siirt Üniversitesi</h1>
+                    <span>Hastanesi</span>
+                </div>
+            </a>
+
+            <nav class="menu" id="menu">
+                <a href="#anasayfa" class="menu-link" data-link="anasayfa">Ana Sayfa</a>
+                <a href="#doktorlar" class="menu-link" data-link="doktorlar">Doktorlarımız</a>
+                <a href="#birimler" class="menu-link" data-link="birimler">Tıbbi Birimler</a>
+                <a href="#hakkimizda" class="menu-link" data-link="hakkimizda">Hakkımızda</a>
+                <a href="#giris" class="menu-link mobil-giris" data-link="giris" id="mobilGirisLink">Giriş Yap</a>
+            </nav>
+
+            <div class="ust-butonlar">
+                <a href="#giris" class="btn-giris" id="girisBtn"><i class="fa-regular fa-user"></i> <span>Giriş Yap</span></a>
+
+                <div class="kullanici-menu" id="kullaniciMenu" hidden>
+                    <button class="kullanici-btn" id="kullaniciBtn" type="button">
+                        <span class="avatar-kucuk" id="kullaniciHarf">A</span>
+                        <span id="kullaniciAdKisa">Kullanıcı</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="acilir-menu" id="acilirMenu">
+                        <a href="#hesabim"><i class="fa-solid fa-id-card"></i> Hesabım</a>
+                        <a href="#hesabim" data-sekme="randevular"><i class="fa-regular fa-calendar-check"></i> Randevularım</a>
+                        <a href="#hesabim" data-sekme="tahliller"><i class="fa-solid fa-vial"></i> Tahlil Sonuçlarım</a>
+                        <button type="button" id="cikisBtn"><i class="fa-solid fa-right-from-bracket"></i> Çıkış Yap</button>
+                    </div>
+                </div>
+
+                <a href="#randevu" class="btn-randevu">Randevu Al</a>
+                <button class="menu-ac" id="menuAc" type="button" aria-label="Menüyü aç"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main id="icerik">
+
+        <!-- ================= ANA SAYFA ================= -->
+        <section class="sayfa" id="sayfa-anasayfa">
+            <div class="hero">
+                <form class="modern-arama" id="aramaFormu" autocomplete="off">
+                    <input type="text" class="arama-input" id="aramaInput" placeholder="Doktor, bölüm veya hizmet ara...">
+                    <button type="submit" class="arama-btn" aria-label="Ara">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                    <div class="arama-sonuc" id="aramaSonuc"></div>
+                </form>
+
+                <div class="hero-kart">
+                    <span class="etiket"><i class="fa-solid fa-heart-pulse"></i> Hastane Bilgi Yönetim Sistemi</span>
+                    <h2>Sağlığınız, <em>önceliğimiz.</em></h2>
+                    <p>Online randevu alın, tahlil sonuçlarınızı görüntüleyin ve uzman hekimlerimize kolayca ulaşın.</p>
+                    <div class="hero-butonlar">
+                        <a href="#randevu" class="btn btn-dolu"><i class="fa-regular fa-calendar-plus"></i> Randevu Al</a>
+                        <a href="#doktorlar" class="btn btn-cizgi"><i class="fa-solid fa-user-doctor"></i> Doktor Bul</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hızlı erişim -->
+            <div class="kapsayici">
+                <div class="hizli-erisim">
+                    <a href="#randevu" class="hizli-kart">
+                        <div class="hizli-ikon"><i class="fa-regular fa-calendar-check"></i></div>
+                        <h3>Online Randevu</h3>
+                        <p>Bölüm ve hekim seçerek size uygun saate randevu alın.</p>
+                    </a>
+                    <a href="#hesabim" class="hizli-kart" data-sekme="tahliller">
+                        <div class="hizli-ikon"><i class="fa-solid fa-flask-vial"></i></div>
+                        <h3>Tahlil Sonuçları</h3>
+                        <p>Laboratuvar sonuçlarınızı güvenle görüntüleyin.</p>
+                    </a>
+                    <a href="#doktorlar" class="hizli-kart">
+                        <div class="hizli-ikon"><i class="fa-solid fa-user-doctor"></i></div>
+                        <h3>Doktor Bul</h3>
+                        <p>Uzman kadromuzu bölümlere göre inceleyin.</p>
+                    </a>
+                    <a href="#hakkimizda" class="hizli-kart" data-kaydir="iletisim">
+                        <div class="hizli-ikon"><i class="fa-solid fa-location-dot"></i></div>
+                        <h3>İletişim & Ulaşım</h3>
+                        <p>Hastanemize nasıl ulaşacağınızı öğrenin.</p>
+                    </a>
+                </div>
+            </div>
+
+            <!-- İstatistikler -->
+            <div class="istatistik-bandi">
+                <div class="kapsayici istatistikler">
+                    <div class="istatistik"><strong data-sayac="400">0</strong><span>Yatak Kapasitesi</span></div>
+                    <div class="istatistik"><strong data-sayac="150">0</strong><span>Uzman Hekim</span></div>
+                    <div class="istatistik"><strong data-sayac="32">0</strong><span>Tıbbi Birim</span></div>
+                    <div class="istatistik"><strong>7/24</strong><span>Acil Servis</span></div>
+                </div>
+            </div>
+
+            <!-- Duyurular -->
+            <div class="kapsayici bolum">
+                <div class="bolum-baslik">
+                    <h2>Duyurular</h2>
+                    <p>Hastanemizden son haberler ve bilgilendirmeler</p>
+                </div>
+                <div class="duyurular" id="duyuruListesi"></div>
+            </div>
+
+            <!-- Öne çıkan birimler -->
+            <div class="kapsayici bolum">
+                <div class="bolum-baslik">
+                    <h2>Tıbbi Birimlerimiz</h2>
+                    <p>Alanında uzman kadromuzla hizmet veren başlıca bölümlerimiz</p>
+                </div>
+                <div class="birim-grid" id="oneCikanBirimler"></div>
+                <div class="orta-hiza">
+                    <a href="#birimler" class="btn btn-cizgi-koyu">Tüm Birimleri Gör <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= DOKTORLARIMIZ ================= -->
+        <section class="sayfa" id="sayfa-doktorlar" hidden>
+            <div class="sayfa-banner">
+                <div class="kapsayici">
+                    <h2>Doktorlarımız</h2>
+                    <p><a href="#anasayfa">Ana Sayfa</a> <i class="fa-solid fa-angle-right"></i> Doktorlarımız</p>
+                </div>
+            </div>
+            <div class="kapsayici bolum">
+                <div class="filtre-cubugu">
+                    <div class="filtre-alan">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="doktorAra" placeholder="Doktor adı ile ara...">
+                    </div>
+                    <div class="filtre-alan">
+                        <i class="fa-solid fa-filter"></i>
+                        <select id="doktorBolumFiltre">
+                            <option value="">Tüm Bölümler</option>
+                        </select>
+                    </div>
+                </div>
+                <p class="sonuc-sayisi" id="doktorSayisi"></p>
+                <div class="doktor-grid" id="doktorListesi"></div>
+            </div>
+        </section>
+
+        <!-- ================= TIBBİ BİRİMLER ================= -->
+        <section class="sayfa" id="sayfa-birimler" hidden>
+            <div class="sayfa-banner">
+                <div class="kapsayici">
+                    <h2>Tıbbi Birimler</h2>
+                    <p><a href="#anasayfa">Ana Sayfa</a> <i class="fa-solid fa-angle-right"></i> Tıbbi Birimler</p>
+                </div>
+            </div>
+            <div class="kapsayici bolum">
+                <div class="birim-grid" id="birimListesi"></div>
+            </div>
+        </section>
+
+        <!-- ================= HAKKIMIZDA ================= -->
+        <section class="sayfa" id="sayfa-hakkimizda" hidden>
+            <div class="sayfa-banner">
+                <div class="kapsayici">
+                    <h2>Hakkımızda</h2>
+                    <p><a href="#anasayfa">Ana Sayfa</a> <i class="fa-solid fa-angle-right"></i> Hakkımızda</p>
+                </div>
+            </div>
+
+            <div class="kapsayici bolum">
+                <div class="hakkinda-ust">
+                    <div class="hakkinda-gorsel">
+                        <div class="gorsel-kutu"></div>
+                        <div class="yil-rozet"><strong>7/24</strong><span>Kesintisiz Hizmet</span></div>
+                    </div>
+                    <div class="hakkinda-metin">
+                        <span class="etiket-koyu">Siirt Üniversitesi Hastanesi</span>
+                        <h3>Bölgemizin sağlığı için bilim ve şefkati bir araya getiriyoruz.</h3>
+                        <p>Siirt Üniversitesi Hastanesi; eğitim, araştırma ve sağlık hizmetini bir arada sunan bir üniversite hastanesidir. Uzman hekimlerimiz, akademisyenlerimiz ve sağlık çalışanlarımızla Siirt ve çevre illerden gelen hastalarımıza çağdaş tıbbın gerektirdiği tüm imkânlarla hizmet veriyoruz.</p>
+                        <p>Hastane Bilgi Yönetim Sistemimiz (SİÜHBS) ile randevu, tahlil sonuçları ve hasta kayıtları tek bir noktadan güvenle yönetilir.</p>
+                        <ul class="tik-liste">
+                            <li><i class="fa-solid fa-circle-check"></i> Modern tanı ve tedavi cihazları</li>
+                            <li><i class="fa-solid fa-circle-check"></i> 7/24 acil servis ve yoğun bakım</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Online randevu ve e-sonuç hizmeti</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Hasta haklarına saygılı, güler yüzlü hizmet</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="deger-grid">
+                    <div class="deger-kart">
+                        <i class="fa-solid fa-bullseye"></i>
+                        <h4>Misyonumuz</h4>
+                        <p>Bilimsel bilgiyi hasta odaklı bir anlayışla buluşturarak güvenilir, erişilebilir ve kaliteli sağlık hizmeti sunmak.</p>
+                    </div>
+                    <div class="deger-kart">
+                        <i class="fa-regular fa-eye"></i>
+                        <h4>Vizyonumuz</h4>
+                        <p>Eğitim, araştırma ve tedavide bölgesinin öncü, ulusal düzeyde örnek gösterilen üniversite hastanesi olmak.</p>
+                    </div>
+                    <div class="deger-kart">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                        <h4>Değerlerimiz</h4>
+                        <p>Hasta güvenliği, etik ilkeler, şeffaflık, ekip ruhu ve sürekli gelişim.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="iletisim-bolum" id="iletisim">
+                <div class="kapsayici iletisim-grid">
+                    <div class="iletisim-bilgi">
+                        <h3>Bize Ulaşın</h3>
+                        <p>Soru, öneri ve şikâyetleriniz için formu doldurabilir veya bize doğrudan ulaşabilirsiniz.</p>
+                        <div class="iletisim-satir"><i class="fa-solid fa-location-dot"></i><div><strong>Adres</strong><span>Kezer Yerleşkesi, Merkez / Siirt</span></div></div>
+                        <div class="iletisim-satir"><i class="fa-solid fa-phone"></i><div><strong>Telefon</strong><span>0 (484) 000 00 00</span></div></div>
+                        <div class="iletisim-satir"><i class="fa-regular fa-envelope"></i><div><strong>E-posta</strong><span>hastane@ornek.edu.tr</span></div></div>
+                    </div>
+                    <form class="iletisim-form" id="iletisimFormu" novalidate>
+                        <div class="form-satir-2">
+                            <div class="form-grup">
+                                <label for="iAd">Ad Soyad</label>
+                                <input id="iAd" type="text" required>
+                            </div>
+                            <div class="form-grup">
+                                <label for="iEposta">E-posta</label>
+                                <input id="iEposta" type="email" required>
+                            </div>
+                        </div>
+                        <div class="form-grup">
+                            <label for="iKonu">Konu</label>
+                            <select id="iKonu">
+                                <option>Bilgi Talebi</option>
+                                <option>Öneri</option>
+                                <option>Şikâyet</option>
+                                <option>Teşekkür</option>
+                            </select>
+                        </div>
+                        <div class="form-grup">
+                            <label for="iMesaj">Mesajınız</label>
+                            <textarea id="iMesaj" rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-dolu tam">Gönder <i class="fa-regular fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= GİRİŞ / KAYIT ================= -->
+        <section class="sayfa" id="sayfa-giris" hidden>
+            <div class="giris-arka">
+                <div class="giris-kutu">
+                    <div class="giris-sol">
+                        <div class="logo-ikon buyuk">
+                            <img src="img/logo.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'fa-solid fa-hospital'}))">
+                        </div>
+                        <h2>SİÜHBS</h2>
+                        <p>Siirt Üniversitesi Hastanesi<br>Bilgi Yönetim Sistemi</p>
+                        <ul>
+                            <li><i class="fa-regular fa-calendar-check"></i> Online randevu alın</li>
+                            <li><i class="fa-solid fa-vial"></i> Tahlil sonuçlarınızı görün</li>
+                            <li><i class="fa-solid fa-clock-rotate-left"></i> Randevu geçmişinizi takip edin</li>
+                        </ul>
+                    </div>
+
+                    <div class="giris-sag">
+                        <div class="sekmeler" role="tablist">
+                            <button class="sekme aktif" data-form="girisFormu" type="button">Giriş Yap</button>
+                            <button class="sekme" data-form="kayitFormu" type="button">Kayıt Ol</button>
+                        </div>
+
+                        <!-- Giriş formu -->
+                        <form class="kimlik-form aktif" id="girisFormu" novalidate>
+                            <h3>Tekrar hoş geldiniz</h3>
+                            <p class="aciklama">T.C. kimlik numaranız ve şifrenizle giriş yapın.</p>
+                            <div class="form-grup">
+                                <label for="gTc">T.C. Kimlik No</label>
+                                <div class="ikonlu-input">
+                                    <i class="fa-regular fa-id-card"></i>
+                                    <input id="gTc" type="text" inputmode="numeric" maxlength="11" placeholder="11 haneli T.C. kimlik no">
+                                </div>
+                                <small class="hata"></small>
+                            </div>
+                            <div class="form-grup">
+                                <label for="gSifre">Şifre</label>
+                                <div class="ikonlu-input">
+                                    <i class="fa-solid fa-lock"></i>
+                                    <input id="gSifre" type="password" placeholder="Şifreniz">
+                                    <button type="button" class="sifre-goster" aria-label="Şifreyi göster"><i class="fa-regular fa-eye"></i></button>
+                                </div>
+                                <small class="hata"></small>
+                            </div>
+                            <div class="form-alt">
+                                <label class="onay-kutu"><input type="checkbox" id="gHatirla"> Beni hatırla</label>
+                                <a href="#" id="sifremiUnuttum">Şifremi unuttum</a>
+                            </div>
+                            <button type="submit" class="btn btn-dolu tam">Giriş Yap <i class="fa-solid fa-arrow-right-to-bracket"></i></button>
+                            <div class="demo-bilgi">
+                                <i class="fa-solid fa-circle-info"></i>
+                                <span>Deneme hesabı: <strong>12345678950</strong> / şifre: <strong>123456</strong></span>
+                                <button type="button" id="demoDoldur">Doldur</button>
+                            </div>
+                        </form>
+
+                        <!-- Kayıt formu -->
+                        <form class="kimlik-form" id="kayitFormu" novalidate>
+                            <h3>Yeni hasta kaydı</h3>
+                            <p class="aciklama">Bilgilerinizi eksiksiz doldurun.</p>
+                            <div class="form-satir-2">
+                                <div class="form-grup">
+                                    <label for="kAd">Ad</label>
+                                    <input id="kAd" type="text">
+                                    <small class="hata"></small>
+                                </div>
+                                <div class="form-grup">
+                                    <label for="kSoyad">Soyad</label>
+                                    <input id="kSoyad" type="text">
+                                    <small class="hata"></small>
+                                </div>
+                            </div>
+                            <div class="form-grup">
+                                <label for="kTc">T.C. Kimlik No</label>
+                                <input id="kTc" type="text" inputmode="numeric" maxlength="11">
+                                <small class="hata"></small>
+                            </div>
+                            <div class="form-satir-2">
+                                <div class="form-grup">
+                                    <label for="kTel">Telefon</label>
+                                    <input id="kTel" type="tel" placeholder="05xx xxx xx xx">
+                                    <small class="hata"></small>
+                                </div>
+                                <div class="form-grup">
+                                    <label for="kDogum">Doğum Tarihi</label>
+                                    <input id="kDogum" type="date">
+                                    <small class="hata"></small>
+                                </div>
+                            </div>
+                            <div class="form-satir-2">
+                                <div class="form-grup">
+                                    <label for="kSifre">Şifre</label>
+                                    <input id="kSifre" type="password" placeholder="En az 6 karakter">
+                                    <small class="hata"></small>
+                                </div>
+                                <div class="form-grup">
+                                    <label for="kSifre2">Şifre (Tekrar)</label>
+                                    <input id="kSifre2" type="password">
+                                    <small class="hata"></small>
+                                </div>
+                            </div>
+                            <label class="onay-kutu"><input type="checkbox" id="kKvkk"> <span><a href="#" class="kvkk-ac">KVKK Aydınlatma Metni</a>'ni okudum, onaylıyorum.</span></label>
+                            <small class="hata" id="kKvkkHata"></small>
+                            <button type="submit" class="btn btn-dolu tam">Kayıt Ol <i class="fa-solid fa-user-plus"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= RANDEVU AL ================= -->
+        <section class="sayfa" id="sayfa-randevu" hidden>
+            <div class="sayfa-banner">
+                <div class="kapsayici">
+                    <h2>Randevu Al</h2>
+                    <p><a href="#anasayfa">Ana Sayfa</a> <i class="fa-solid fa-angle-right"></i> Randevu Al</p>
+                </div>
+            </div>
+
+            <div class="kapsayici bolum">
+                <!-- Giriş yapılmamışsa -->
+                <div class="kilit-kart" id="randevuKilit">
+                    <i class="fa-solid fa-lock"></i>
+                    <h3>Randevu almak için giriş yapmalısınız</h3>
+                    <p>Hasta kaydınız yoksa birkaç adımda ücretsiz kayıt oluşturabilirsiniz.</p>
+                    <div class="hero-butonlar merkez">
+                        <a href="#giris" class="btn btn-dolu">Giriş Yap</a>
+                        <a href="#giris" class="btn btn-cizgi-koyu" data-kayit="1">Kayıt Ol</a>
+                    </div>
+                </div>
+
+                <!-- Randevu sihirbazı -->
+                <div class="randevu-sihirbaz" id="randevuSihirbaz" hidden>
+                    <ol class="adimlar">
+                        <li class="adim aktif" data-adim="1"><span>1</span> Bölüm</li>
+                        <li class="adim" data-adim="2"><span>2</span> Doktor</li>
+                        <li class="adim" data-adim="3"><span>3</span> Tarih & Saat</li>
+                        <li class="adim" data-adim="4"><span>4</span> Onay</li>
+                    </ol>
+
+                    <div class="adim-icerik aktif" data-adim-icerik="1">
+                        <h3>Hangi bölümden randevu almak istiyorsunuz?</h3>
+                        <div class="secim-grid" id="rBolumListesi"></div>
+                    </div>
+
+                    <div class="adim-icerik" data-adim-icerik="2">
+                        <h3>Doktor seçin</h3>
+                        <div class="secim-grid" id="rDoktorListesi"></div>
+                        <div class="adim-butonlar">
+                            <button class="btn btn-cizgi-koyu" data-geri type="button"><i class="fa-solid fa-arrow-left"></i> Geri</button>
+                        </div>
+                    </div>
+
+                    <div class="adim-icerik" data-adim-icerik="3">
+                        <h3>Tarih ve saat seçin</h3>
+                        <p class="kucuk-not"><span class="nokta bos"></span> Uygun <span class="nokta dolu"></span> Dolu <span class="nokta secili"></span> Seçili</p>
+                        <div class="tarih-seridi" id="rTarihler"></div>
+                        <div class="saat-grid" id="rSaatler"></div>
+                        <div class="adim-butonlar">
+                            <button class="btn btn-cizgi-koyu" data-geri type="button"><i class="fa-solid fa-arrow-left"></i> Geri</button>
+                            <button class="btn btn-dolu" id="saatDevam" type="button" disabled>Devam <i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="adim-icerik" data-adim-icerik="4">
+                        <h3>Randevu bilgilerinizi onaylayın</h3>
+                        <div class="ozet-kart" id="rOzet"></div>
+                        <div class="form-grup">
+                            <label for="rSikayet">Şikâyetiniz (isteğe bağlı)</label>
+                            <textarea id="rSikayet" rows="3" placeholder="Kısaca şikâyetinizi yazabilirsiniz..."></textarea>
+                        </div>
+                        <div class="adim-butonlar">
+                            <button class="btn btn-cizgi-koyu" data-geri type="button"><i class="fa-solid fa-arrow-left"></i> Geri</button>
+                            <button class="btn btn-dolu" id="randevuOnayla" type="button">Randevuyu Onayla <i class="fa-solid fa-check"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= HESABIM ================= -->
+        <section class="sayfa" id="sayfa-hesabim" hidden>
+            <div class="sayfa-banner">
+                <div class="kapsayici">
+                    <h2>Hesabım</h2>
+                    <p><a href="#anasayfa">Ana Sayfa</a> <i class="fa-solid fa-angle-right"></i> Hesabım</p>
+                </div>
+            </div>
+            <div class="kapsayici bolum hesap-duzen">
+                <aside class="profil-kart">
+                    <div class="avatar-buyuk" id="pHarf">A</div>
+                    <h3 id="pAd">Ad Soyad</h3>
+                    <p class="tc" id="pTc">TC: ***</p>
+                    <ul class="profil-bilgi">
+                        <li><i class="fa-solid fa-phone"></i> <span id="pTel">-</span></li>
+                        <li><i class="fa-solid fa-cake-candles"></i> <span id="pDogum">-</span></li>
+                    </ul>
+                    <div class="hesap-menu">
+                        <button class="hesap-sekme aktif" data-hesap="randevular" type="button"><i class="fa-regular fa-calendar-check"></i> Randevularım</button>
+                        <button class="hesap-sekme" data-hesap="tahliller" type="button"><i class="fa-solid fa-vial"></i> Tahlil Sonuçlarım</button>
+                        <button class="hesap-sekme" id="cikisBtn2" type="button"><i class="fa-solid fa-right-from-bracket"></i> Çıkış Yap</button>
+                    </div>
+                </aside>
+
+                <div class="hesap-icerik">
+                    <div class="hesap-panel aktif" data-panel="randevular">
+                        <div class="panel-baslik">
+                            <h3>Randevularım</h3>
+                            <a href="#randevu" class="btn btn-dolu kucuk"><i class="fa-solid fa-plus"></i> Yeni Randevu</a>
+                        </div>
+                        <div id="randevuTablo"></div>
+                    </div>
+                    <div class="hesap-panel" data-panel="tahliller">
+                        <div class="panel-baslik">
+                            <h3>Tahlil Sonuçlarım</h3>
+                        </div>
+                        <div id="tahlilTablo"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= ALT BİLGİ (FOOTER) ================= -->
+    <footer class="alt-bilgi">
+        <div class="kapsayici footer-grid">
+            <div class="footer-kolon genis">
+                <div class="marka-kutusu">
+                    <div class="logo-ikon">
+                        <img src="img/logo.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'fa-solid fa-hospital'}))">
+                    </div>
+                    <div class="baslik-grubu">
+                        <h1>Siirt Üniversitesi</h1>
+                        <span>Hastanesi</span>
+                    </div>
+                </div>
+                <p>Siirt Üniversitesi Hastanesi; uzman kadrosu ve modern altyapısıyla bölge halkına eğitim, araştırma ve tedaviyi bir arada sunan bir sağlık kurumudur.</p>
+                <div class="sosyal">
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-kolon">
+                <h4>Hızlı Bağlantılar</h4>
+                <ul>
+                    <li><a href="#anasayfa">Ana Sayfa</a></li>
+                    <li><a href="#doktorlar">Doktorlarımız</a></li>
+                    <li><a href="#birimler">Tıbbi Birimler</a></li>
+                    <li><a href="#hakkimizda">Hakkımızda</a></li>
+                    <li><a href="#randevu">Online Randevu</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-kolon">
+                <h4>Hasta Rehberi</h4>
+                <ul>
+                    <li><a href="#" data-modal="haklar">Hasta Hakları</a></li>
+                    <li><a href="#" data-modal="ziyaret">Ziyaret Saatleri</a></li>
+                    <li><a href="#" class="kvkk-ac">KVKK Aydınlatma Metni</a></li>
+                    <li><a href="#hesabim" data-sekme="tahliller">E-Sonuç</a></li>
+                    <li><a href="#hakkimizda" data-kaydir="iletisim">Öneri & Şikâyet</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-kolon">
+                <h4>İletişim</h4>
+                <ul class="iletisim-liste">
+                    <li><i class="fa-solid fa-location-dot"></i> Kezer Yerleşkesi, Merkez / Siirt</li>
+                    <li><i class="fa-solid fa-phone"></i> 0 (484) 000 00 00</li>
+                    <li><i class="fa-regular fa-envelope"></i> hastane@ornek.edu.tr</li>
+                    <li><i class="fa-solid fa-truck-medical"></i> Acil: 112</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-alt">
+            <div class="kapsayici footer-alt-ic">
+                <p>&copy; <span id="yil">2026</span> Siirt Üniversitesi Hastanesi Bilgi Yönetim Sistemi. Tüm hakları saklıdır.</p>
+                <div>
+                    <a href="#" class="kvkk-ac">KVKK</a>
+                    <a href="#" data-modal="gizlilik">Gizlilik Politikası</a>
+                    <a href="#" data-modal="cerez">Çerez Politikası</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Yukarı çık butonu -->
+    <button class="yukari-btn" id="yukariBtn" type="button" aria-label="Yukarı çık"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <!-- Modal -->
+    <div class="modal-arka" id="modal" hidden>
+        <div class="modal-kutu" role="dialog" aria-modal="true">
+            <button class="modal-kapat" id="modalKapat" type="button" aria-label="Kapat"><i class="fa-solid fa-xmark"></i></button>
+            <div id="modalIcerik"></div>
+        </div>
+    </div>
+
+    <!-- Bildirimler -->
+    <div class="bildirimler" id="bildirimler"></div>
+
+    <script src="script.js"></script>
 </body>
-</html> 
+</html>
