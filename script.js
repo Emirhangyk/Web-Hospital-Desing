@@ -23,31 +23,41 @@ const BOLUMLER = [
 ];
 
 const DOKTORLAR = [
-    { id: 1,  unvan: "Prof. Dr.",       ad: "Mehmet Aydın",     bolum: "dahiliye", cinsiyet: "e", foto: 52 },
-    { id: 2,  unvan: "Uzm. Dr.",        ad: "Zeynep Kaya",      bolum: "dahiliye", cinsiyet: "k", foto: 44 },
-    { id: 3,  unvan: "Doç. Dr.",        ad: "Ali Rıza Demirtaş", bolum: "kardiyoloji", cinsiyet: "e", foto: 75 },
-    { id: 4,  unvan: "Dr. Öğr. Üyesi",  ad: "Elif Şahin",       bolum: "kardiyoloji", cinsiyet: "k", foto: 65 },
-    { id: 5,  unvan: "Prof. Dr.",       ad: "Hatice Yıldırım",  bolum: "cocuk", cinsiyet: "k", foto: 79 },
-    { id: 6,  unvan: "Uzm. Dr.",        ad: "Burak Çelik",      bolum: "cocuk", cinsiyet: "e", foto: 32 },
-    { id: 7,  unvan: "Doç. Dr.",        ad: "Merve Arslan",     bolum: "kadin", cinsiyet: "k", foto: 26 },
-    { id: 8,  unvan: "Uzm. Dr.",        ad: "Fatma Doğan",      bolum: "kadin", cinsiyet: "k", foto: 90 },
-    { id: 9,  unvan: "Prof. Dr.",       ad: "Hasan Koç",        bolum: "ortopedi", cinsiyet: "e", foto: 85 },
-    { id: 10, unvan: "Dr. Öğr. Üyesi",  ad: "Emre Kurt",        bolum: "ortopedi", cinsiyet: "e", foto: 22 },
-    { id: 11, unvan: "Doç. Dr.",        ad: "Selin Öztürk",     bolum: "goz", cinsiyet: "k", foto: 33 },
-    { id: 12, unvan: "Uzm. Dr.",        ad: "Okan Aslan",       bolum: "goz", cinsiyet: "e", foto: 41 },
-    { id: 13, unvan: "Dr. Öğr. Üyesi",  ad: "Kerem Polat",      bolum: "kbb", cinsiyet: "e", foto: 12 },
-    { id: 14, unvan: "Uzm. Dr.",        ad: "Esra Güneş",       bolum: "kbb", cinsiyet: "k", foto: 48 },
-    { id: 15, unvan: "Prof. Dr.",       ad: "İbrahim Tekin",    bolum: "noroloji", cinsiyet: "e", foto: 67 },
-    { id: 16, unvan: "Uzm. Dr.",        ad: "Gizem Akın",       bolum: "noroloji", cinsiyet: "k", foto: 17 },
-    { id: 17, unvan: "Doç. Dr.",        ad: "Murat Erdoğan",    bolum: "cerrahi", cinsiyet: "e", foto: 46 },
-    { id: 18, unvan: "Uzm. Dr.",        ad: "Serkan Bulut",     bolum: "cerrahi", cinsiyet: "e", foto: 36 },
-    { id: 19, unvan: "Dr. Öğr. Üyesi",  ad: "Ayşegül Kılıç",    bolum: "dermatoloji", cinsiyet: "k", foto: 57 },
-    { id: 20, unvan: "Uzm. Dr.",        ad: "Cem Özdemir",      bolum: "dermatoloji", cinsiyet: "e", foto: 61 },
-    { id: 21, unvan: "Doç. Dr.",        ad: "Nur Yalçın",       bolum: "psikiyatri", cinsiyet: "k", foto: 72 },
-    { id: 22, unvan: "Uzm. Dr.",        ad: "Tolga Karaca",     bolum: "psikiyatri", cinsiyet: "e", foto: 28 },
-    { id: 23, unvan: "Prof. Dr.",       ad: "Yusuf Altun",      bolum: "uroloji", cinsiyet: "e", foto: 80 },
-    { id: 24, unvan: "Uzm. Dr.",        ad: "Deniz Avcı",       bolum: "uroloji", cinsiyet: "e", foto: 15 }
+    { id: 1,  unvan: "Prof. Dr.",       ad: "Mehmet Aydın",     bolum: "dahiliye" },
+    { id: 2,  unvan: "Uzm. Dr.",        ad: "Zeynep Kaya",      bolum: "dahiliye" },
+    { id: 3,  unvan: "Doç. Dr.",        ad: "Ali Rıza Demirtaş", bolum: "kardiyoloji" },
+    { id: 4,  unvan: "Dr. Öğr. Üyesi",  ad: "Elif Şahin",       bolum: "kardiyoloji" },
+    { id: 5,  unvan: "Prof. Dr.",       ad: "Hatice Yıldırım",  bolum: "cocuk" },
+    { id: 6,  unvan: "Uzm. Dr.",        ad: "Burak Çelik",      bolum: "cocuk" },
+    { id: 7,  unvan: "Doç. Dr.",        ad: "Merve Arslan",     bolum: "kadin" },
+    { id: 8,  unvan: "Uzm. Dr.",        ad: "Fatma Doğan",      bolum: "kadin" },
+    { id: 9,  unvan: "Prof. Dr.",       ad: "Hasan Koç",        bolum: "ortopedi" },
+    { id: 10, unvan: "Dr. Öğr. Üyesi",  ad: "Emre Kurt",        bolum: "ortopedi" },
+    { id: 11, unvan: "Doç. Dr.",        ad: "Selin Öztürk",     bolum: "goz" },
+    { id: 12, unvan: "Uzm. Dr.",        ad: "Okan Aslan",       bolum: "goz" },
+    { id: 13, unvan: "Dr. Öğr. Üyesi",  ad: "Kerem Polat",      bolum: "kbb" },
+    { id: 14, unvan: "Uzm. Dr.",        ad: "Esra Güneş",       bolum: "kbb" },
+    { id: 15, unvan: "Prof. Dr.",       ad: "İbrahim Tekin",    bolum: "noroloji" },
+    { id: 16, unvan: "Uzm. Dr.",        ad: "Gizem Akın",       bolum: "noroloji" },
+    { id: 17, unvan: "Doç. Dr.",        ad: "Murat Erdoğan",    bolum: "cerrahi" },
+    { id: 18, unvan: "Uzm. Dr.",        ad: "Serkan Bulut",     bolum: "cerrahi" },
+    { id: 19, unvan: "Dr. Öğr. Üyesi",  ad: "Ayşegül Kılıç",    bolum: "dermatoloji" },
+    { id: 20, unvan: "Uzm. Dr.",        ad: "Cem Özdemir",      bolum: "dermatoloji" },
+    { id: 21, unvan: "Doç. Dr.",        ad: "Nur Yalçın",       bolum: "psikiyatri" },
+    { id: 22, unvan: "Uzm. Dr.",        ad: "Tolga Karaca",     bolum: "psikiyatri" },
+    { id: 23, unvan: "Prof. Dr.",       ad: "Murat Aras",      bolum: "uroloji" },
+    { id: 24, unvan: "Uzm. Dr.",        ad: "Deniz Avcı",       bolum: "uroloji" }
 ];
+
+// Doktorlar sayfasında en başta gösterilen baş hekim kartı
+// (Adını ve mesajını buradan değiştirebilirsiniz. Fotoğrafı: img/doktorlar/bashekim.jpg)
+const BAS_HEKIM = {
+    id: "bashekim",
+    unvan: "Prof. Dr.",
+    ad: "Osman Karaburç",
+    gorev: "Baş Hekim",
+    mesaj: "Siirt Üniversitesi Hastanesi olarak; uzman kadromuz, modern altyapımız ve hasta odaklı hizmet anlayışımızla bölgemizin sağlığı için çalışıyoruz. Hastanemize gösterdiğiniz güven için teşekkür eder, sağlıklı günler dilerim."
+};
 
 const DUYURULAR = [
     { tarih: "2026-12-10", etiket: "Duyuru",  baslik: "Online randevu sistemi yenilendi", metin: "SİÜHBS üzerinden artık bölüm, doktor ve saat seçerek birkaç adımda randevu alabilirsiniz." },
@@ -83,24 +93,25 @@ function basHarfler(ad) {
 }
 
 /* ---------------- DOKTOR FOTOĞRAFLARI ----------------
-   1) Önce img/doktorlar/<id>.jpg aranır (kendi fotoğraflarınızı buraya koyabilirsiniz)
-   2) Bulunamazsa internetteki örnek portre fotoğrafı gösterilir
-   3) O da yüklenemezse doktorun baş harfleri gösterilir */
-function uzakFoto(d) {
-    return `https://randomuser.me/api/portraits/${d.cinsiyet === "k" ? "women" : "men"}/${d.foto}.jpg`;
-}
+   img/doktorlar/<id>.jpg / .jpeg / .png / .webp aranır (fotoğrafları bu klasöre koyun).
+   Fotoğrafı olmayan doktorlarda baş harfler gösterilir. */
+
+// Klasördeki fotoğraf için sırayla denenecek uzantılar
+const FOTO_UZANTILARI = ["jpg", "jpeg", "png", "webp", "JPG", "JPEG", "PNG"];
 
 function fotoHtml(d, sinif) {
-    return `<img class="${sinif}" src="img/doktorlar/${d.id}.jpg" data-yedek="${uzakFoto(d)}" data-harf="${basHarfler(d.ad)}" alt="${d.unvan} ${d.ad}" onerror="fotoHata(this)">`;
+    return `<img class="${sinif}" src="img/doktorlar/${d.id}.${FOTO_UZANTILARI[0]}" data-id="${d.id}" data-uzanti="0" data-harf="${basHarfler(d.ad)}" alt="${d.unvan} ${d.ad}" onerror="fotoHata(this)">`;
 }
 
 function fotoHata(img) {
-    if (img.dataset.yedek) {
-        const yedek = img.dataset.yedek;
-        img.removeAttribute("data-yedek");
-        img.src = yedek;
+    // 1) Klasörde başka uzantıyla kayıtlı olabilir: sıradaki uzantıyı dene
+    const sira = Number(img.dataset.uzanti);
+    if (!Number.isNaN(sira) && sira + 1 < FOTO_UZANTILARI.length) {
+        img.dataset.uzanti = sira + 1;
+        img.src = `img/doktorlar/${img.dataset.id}.${FOTO_UZANTILARI[sira + 1]}`;
         return;
     }
+    // 2) Hiçbir uzantıda fotoğraf yoksa baş harfleri göster
     const harf = document.createElement("span");
     harf.className = img.className + " foto-yok";
     harf.textContent = img.dataset.harf;
@@ -369,8 +380,11 @@ function doktorlariListele() {
         (!bolum || d.bolum === bolum) &&
         (!ara || sadelestir(d.unvan + " " + d.ad).includes(ara) || sadelestir(bolumBul(d.bolum).ad).includes(ara))
     );
-    $("#doktorSayisi").textContent = `${liste.length} doktor listeleniyor`;
-    $("#doktorListesi").innerHTML = liste.length ? liste.map(d => {
+    // Baş hekim kartı: bölüm filtresi yokken ve arama ona uyuyorsa en başta gösterilir
+    const basHekimGoster = !bolum && (!ara || sadelestir(`${BAS_HEKIM.unvan} ${BAS_HEKIM.ad} ${BAS_HEKIM.gorev}`).includes(ara));
+    const toplam = liste.length + (basHekimGoster ? 1 : 0);
+    $("#doktorSayisi").textContent = `${toplam} doktor listeleniyor`;
+    $("#doktorListesi").innerHTML = (basHekimGoster ? basHekimKarti() : "") + (liste.length ? liste.map(d => {
         const b = bolumBul(d.bolum);
         return `
         <div class="doktor-kart">
@@ -382,7 +396,35 @@ function doktorlariListele() {
                 <button class="btn btn-dolu" data-randevu-doktor="${d.id}" type="button"><i class="fa-regular fa-calendar-plus"></i> Randevu Al</button>
             </div>
         </div>`;
-    }).join("") : `<div class="bos-durum"><i class="fa-solid fa-user-doctor"></i>Aramanıza uygun doktor bulunamadı.</div>`;
+    }).join("") : (basHekimGoster ? "" : `<div class="bos-durum"><i class="fa-solid fa-user-doctor"></i>Aramanıza uygun doktor bulunamadı.</div>`));
+}
+
+function basHekimKarti() {
+    const d = BAS_HEKIM;
+    return `
+        <div class="doktor-kart bas-hekim">
+            <div class="doktor-ust">
+                <span class="bas-hekim-rozet"><i class="fa-solid fa-star"></i> ${d.gorev}</span>
+                ${fotoHtml(d, "doktor-avatar")}
+            </div>
+            <div class="doktor-govde">
+                <span class="unvan">${d.unvan}</span>
+                <h3>${d.ad}</h3>
+                <p class="brans"><i class="fa-solid fa-hospital-user"></i> ${d.gorev}</p>
+                <button class="btn btn-dolu" data-bashekim-mesaj type="button"><i class="fa-regular fa-envelope-open"></i> Baş Hekimin Mesajı</button>
+            </div>
+        </div>`;
+}
+
+function basHekimMesaji() {
+    const d = BAS_HEKIM;
+    modalAc(`
+        <div class="bas-hekim-mesaj">
+            ${fotoHtml(d, "doktor-avatar")}
+            <span class="etiket-koyu">${d.gorev}</span>
+            <h3>${d.unvan} ${d.ad}</h3>
+            <p>${d.mesaj}</p>
+        </div>`);
 }
 
 function filtreSecenekleriDoldur() {
@@ -798,6 +840,9 @@ function olaylariBagla() {
         // Birim kartından doktor listesine
         const birimDoktor = t.closest("[data-birim-doktor]");
         if (birimDoktor) { $("#doktorBolumFiltre").value = birimDoktor.dataset.birimDoktor; $("#doktorAra").value = ""; git("doktorlar"); return; }
+
+        // Baş hekim mesajı
+        if (t.closest("[data-bashekim-mesaj]")) { basHekimMesaji(); return; }
 
         // Doktor kartından randevu
         const rDoktorBtn = t.closest("[data-randevu-doktor]");

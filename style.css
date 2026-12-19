@@ -614,6 +614,33 @@ img { max-width: 100%; display: block; }
 .doktor-kart:hover .doktor-avatar { transform: scale(1.05); }
 .doktor-govde { padding: 56px 20px 22px; }
 
+/* Baş hekim kartı */
+.doktor-kart.bas-hekim { border: 2px solid var(--altin); box-shadow: 0 10px 30px rgba(249, 115, 22, .18); }
+.doktor-kart.bas-hekim .doktor-ust { background: linear-gradient(135deg, var(--koyu), #2c3a5c); }
+.doktor-kart.bas-hekim .doktor-avatar { border-color: var(--altin); }
+.doktor-kart.bas-hekim .brans { color: var(--turuncu); font-weight: 800; }
+.bas-hekim-rozet {
+    position: absolute;
+    top: 12px; left: 12px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--gradyan-btn);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .2);
+}
+.bas-hekim-mesaj { text-align: center; }
+.bas-hekim-mesaj .doktor-avatar { margin: 0 auto 14px; border-color: var(--altin); }
+.bas-hekim-mesaj h3 { margin: 4px 0 12px; padding-right: 0; }
+.bas-hekim-mesaj p { font-style: italic; line-height: 1.8; }
+
 /* Fotoğraf kullanılan küçük alanlar */
 .arama-foto, .ozet-foto, .tablo-foto {
     border-radius: 50%;
